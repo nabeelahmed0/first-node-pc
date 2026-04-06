@@ -49,7 +49,7 @@
 const express = require("express");
 const app = express();
 const port = 3500;
-app.use(express.json());
+// app.use(express.json());
 
 // app.get("/", (req, res) => {
 //   res.send("your web is live");
@@ -95,67 +95,67 @@ app.use(express.json());
 //   });
 // });
 // const user = [];
-app.use(express.json());
-let user = [];
-app.get("/user", (req, res) => {
-  res.json({
-    status: true,
-    mesaage: "user addes succesfuly",
-    data: user,
-  });
-});
+// app.use(express.json());
+// let user = [];
+// app.get("/user", (req, res) => {
+//   res.json({
+//     status: true,
+//     mesaage: "user addes succesfuly",
+//     data: user,
+//   });
+// });
 
-app.get("/user/:username", (req, res) => {
-  console.log(req.params);
-  const { username } = req.params;
+// app.get("/user/:username", (req, res) => {
+//   console.log(req.params);
+//   const { username } = req.params;
 
-  res.json({
-    status: true,
-    message: "single user finded",
-    data: user.filter((user) => {
-      return user.username == username;
-    }),
-  });
-});
-app.post("/user", (req, res) => {
-  const data = req.body;
-  console.log(data);
-  user.push(data);
+//   res.json({
+//     status: true,
+//     message: "single user finded",
+//     data: user.filter((user) => {
+//       return user.username == username;
+//     }),
+//   });
+// });
+// app.post("/user", (req, res) => {
+//   const data = req.body;
+//   console.log(data);
+//   user.push(data);
 
-  res.json({
-    status: true,
-    message: "all user addes succesfully",
-    availableData: data,
-  });
-});
+//   res.json({
+//     status: true,
+//     message: "all user addes succesfully",
+//     availableData: data,
+//   });
+// });
 
-app.put("/user/:username", (req, res) => {
-  const { username } = req.params;
-  const data = req.body;
-  user = user.map((user) => {
-    if (user.username == username) {
-      user = data;
-      return user;
-    }
-    return user;
-  });
-  res.json({
-    status: true,
-    message: "user updates succesfully",
-    data: user,
-  });
-});
+// app.put("/user/:username", (req, res) => {
+//   const { username } = req.params;
+//   const data = req.body;
+//   user = user.map((user) => {
+//     if (user.username == username) {
+//       user = data;
+//       return user;
+//     }
+//     return user;
+//   });
+//   res.json({
+//     status: true,
+//     message: "user updates succesfully",
+//     data: user,
+//   });
+// });
 
-app.delete("/user/:username", (req, res) => {
-  const { username } = req.params;
-  user = user.filter((user) => {
-    return user.username != username;
-  });
-  res.json({
-    status :true,
-    mesaage : 'user deleted'
-  })
-});
+// app.delete("/user/:username", (req, res) => {
+//   const { username } = req.params;
+//   user = user.filter((user) => {
+//     return user.username != username;
+//   });
+//   res.json({
+//     status :true,
+//     mesaage : 'user deleted'
+//   })
+// });
 app.listen(port, () => {
   console.log("server is ready for listenig");
 });
